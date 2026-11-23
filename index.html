@@ -1476,9 +1476,8 @@
     ["this-is-my-stop","This Is My Stop"],
     ["still-looking-up","Still Looking Up"]
   ].map(([slug,title])=>{
-    const row=slug==="boreal"
-      ? document.getElementById("track-boreal")
-      : releaseRows.find(item=>item.querySelector(".hyperfollow")?.dataset.hyperfollowUrl.endsWith(`/${slug}`));
+    const row=document.querySelector(`.track[data-track-slug="${slug}"]`) ||
+      releaseRows.find(item=>item.querySelector(".hyperfollow")?.dataset.hyperfollowUrl.endsWith(`/${slug}`));
     const hyperfollow=row?.querySelector(".hyperfollow")?.dataset.hyperfollowUrl || "";
     return row ? {title,releaseDate:row.dataset.releaseDate,url:hyperfollow,listenUrl:row.querySelector(".listen-link")?.dataset.listenUrl} : null;
   }).filter(Boolean);
